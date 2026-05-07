@@ -1,0 +1,80 @@
+import java.util.Scanner;
+
+public class Horspool {
+
+   static final int SIZE = 256;
+    public static int[] shiftTable(String pattern) {
+        int m = pattern.length();
+        int[] table = new int[SIZE];
+
+        for (int i = 0; i < SIZE; i++) {
+            table[i] = m;
+        }
+
+        for (int j = 0; j <= m - 2; j++) {
+            table[pattern.charAt(j)] = m - 1 - j;
+        }
+
+        return table;
+    }
+    public static void printShiftTable(String pattern, int[] table) {
+        System.out.println("\nSHIFT TABLE:");
+        for (char c : pattern.toCharArray()) {
+            System.out.println(c + " -> " + table[c]);
+        }
+    }
+    public static void horspool(String text, String pattern) {
+        int n = text.length();
+        int m = pattern.length();
+
+        int[] table = shiftTable(pattern);
+
+        printShiftTable(pattern, table);
+
+        int i = m - 1;
+        int step = 1;
+
+        System.out.println("\nMATCHING STEPS:");
+        System.out.println("--------------------------------------------------");
+        System.out.println("Step | i  | Compared | Result | Shift");
+        System.out.println("--------------------------------------------------");
+
+        while (i <= n - 1) {
+            int k = 0;
+            boolean match = true;
+
+            while (k <= m - 1 &&
+                   pattern.charAt(m - 1 - k) == text.charAt(i - k)) {
+                k++;
+            }
+
+            if (k == m) {
+                System.out.println(step + "    | " + i + "  | FULL MATCH | YES    | ---");
+                System.out.println("\nPattern found at index: " + (i - m + 1));
+                return;
+            } else {
+                char mismatch = text.charAt(i);
+                int shift = table[mismatch];
+
+                System.out.println(step + "    | " + i + "  | " +
+                        mismatch + " mismatch | NO     | " + shift);
+
+                i = i + shift;
+                step++;
+            }
+        }
+
+        System.out.println("\nPattern not found");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Text: ");
+        String text = sc.nextLine();
+
+        System.out.print("Enter Pattern: ");
+        String pattern = sc.nextLine();
+        horspool(text, pattern);
+    }
+}

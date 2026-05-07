@@ -1,0 +1,97 @@
+import java.util.Scanner;
+public class NQueens {
+
+    int[] x;
+    int n;
+    boolean place(int k, int i) {
+        for (int j = 1; j < k; j++) {
+            if (x[j] == i || Math.abs(x[j] - i) == Math.abs(j - k)) {
+                System.out.println("Cannot place at Row " + k + " Column " + i);
+                return false;
+            }
+        }
+        System.out.println("Can place at Row " + k + " Column " + i);
+        return true;
+    }
+    void nQueens(int k) {
+        for (int i = 1; i <= n; i++) {
+            System.out.println("\n Row " + k + " Column " + i);
+
+            if (place(k, i)) {
+                x[k] = i;
+                printBoard(k);
+                if (k == n) {
+                    printSolution();
+                } else {
+                    nQueens(k + 1);
+                }
+            }
+        }
+    }
+    void printBoard(int uptoRow) {
+        System.out.println("\nBoard after placing up to row " + uptoRow + ":");
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print("+---");
+        }
+        System.out.println("+");
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (i <= uptoRow && x[i] == j)
+                    System.out.print("| Q ");
+                else
+                    System.out.print("|   ");
+            }
+            System.out.println("|");
+
+            for (int j = 1; j <= n; j++) {
+                System.out.print("+---");
+            }
+            System.out.println("+");
+        }
+    }
+    void printSolution() {
+        System.out.println("\nSolution Found:");
+
+        System.out.print("Positions: ");
+        for (int i = 1; i <= n; i++) {
+            System.out.print(x[i] + " ");
+        }
+
+        System.out.println("\nFinal Board:");
+        for (int i = 1; i <= n; i++) {
+            System.out.print("+---");
+        }
+        System.out.println("+");
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (x[i] == j)
+                    System.out.print("| Q ");
+                else
+                    System.out.print("|   ");
+            }
+            System.out.println("|");
+
+            for (int j = 1; j <= n; j++) {
+                System.out.print("+---");
+            }
+            System.out.println("+");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of queens: ");
+        int n = sc.nextInt();
+
+        NQueens a= new NQueens();
+        a.n = n;
+        a.x = new int[n + 1];
+
+        a.nQueens(1);
+    }
+}
+

@@ -1,0 +1,72 @@
+import java.util.*;
+public class Comparison{
+    public static int[] sort(int[] A) {
+        int n = A.length;
+        int[] Count = new int[n];
+        int[] S = new int[n];
+        System.out.println("\nInitialize Count array");
+        for (int i = 0; i < n; i++) {
+            Count[i] = 0;
+        }
+        printArray("Count", Count);
+        System.out.println("\nComparison and Count updates");
+        for (int i = 0; i <= n - 2; i++) {
+            for (int j = i + 1; j <= n - 1; j++) {
+
+                System.out.println("Comparing A[" + i + "]=" + A[i] +
+                                   " and A[" + j + "]=" + A[j]);
+
+                if (A[i] < A[j]) {
+                    Count[j] = Count[j] + 1;
+                } else {
+                    Count[i] = Count[i] + 1;
+                }
+
+                printArray("Count", Count);
+            }
+        }
+        System.out.println("\nPlacing elements into sorted array");
+        for (int i = 0; i < n; i++) {
+            S[Count[i]] = A[i];
+
+            System.out.println("Placing " + A[i] +
+                               " at position " + Count[i]);
+            printArray("S", S);
+        }
+
+        return S;
+    }
+    public static void printArray(String name, int[] arr) {
+        System.out.print(name + ": ");
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        int[] A = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            A[i] = sc.nextInt();
+        }
+
+        System.out.print("\nOriginal Array: ");
+        for (int x : A) {
+            System.out.print(x + " ");
+        }
+
+        int[] sorted = sort(A);
+
+        System.out.print("\nFinal Sorted Array: ");
+        for (int x : sorted) {
+            System.out.print(x + " ");
+        }
+    }
+}

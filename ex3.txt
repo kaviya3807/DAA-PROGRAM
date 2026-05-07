@@ -1,0 +1,77 @@
+import java.util.*;
+public class Mergesort{
+   public void merge(int [] B,int [] C,int [] A){
+      int i=0;
+      int j=0;
+      int k=0;int x=B.length;
+      int y=C.length;
+      while(i<x && j<y){
+         if(B[i]<=C[j]){
+            A[k]=B[i];
+            i++;
+
+        }
+        else{
+           A[k]=C[j];
+           j++;
+        }
+        k++;
+      }
+      while(i<x){
+         A[k]=B[i];
+         i++;
+         k++;
+      }
+      while(j<y){
+         A[k]=C[j];
+         j++;
+         k++;
+      }
+   }
+   public void merges(int[] A){
+      int n=A.length;
+      if(n<=1){
+         return;
+      }
+      int mid=n/2;
+      int [] B=new int [mid];
+      int[] C=new int [n-mid];
+      for(int i=0;i<mid;i++){
+         B[i]=A[i];
+      }
+      for(int i=mid;i<n;i++){
+         C[i-mid]=A[i];
+      }
+      /*if(A.length>2){
+         for(int i=0;i<B.length;i++)
+            System.out.print(B[i]+" ");
+         System.out.print("    ");
+         for(int i=0;i<C.length;i++)
+            System.out.print(C[i]+" ");
+         System.out.println();
+      }*/
+      merges(B);
+      merges(C);
+      merge(B,C,A);
+   /*   if(A.length>2){
+         for(int i=0;i<A.length;i++)
+            System.out.print(A[i]+" ");
+         System.out.println();
+      }*/
+   }
+   public static void main(String[] args){
+   Mergesort m=new Mergesort();
+   Scanner in=new Scanner (System.in);
+   System.out.println("enter the number");
+   int n=in.nextInt();
+   int [] A=new int[n];
+   for(int i=0;i<n;i++){
+   A[i]=in.nextInt();
+   }
+   m.merges(A);
+   System.out.println("Sorted array");
+   for(int X:A)
+      System.out.print(X+" ");
+   System.out.println();
+}
+}

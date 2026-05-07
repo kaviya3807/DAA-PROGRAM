@@ -1,0 +1,74 @@
+import java.util.*;
+class Item {
+    int weight, value, id;
+    double ratio;
+    Item(int weight, int value, int id) {
+        this.weight = weight;
+        this.value = value;
+        this.id = id;
+        this.ratio = (double) value / weight;
+    }
+}
+public class Knapsack {
+    static int maxValue = 0;
+    static int[] bestSet;
+    static int[] include;
+    static double calculateBound(int level, int weight, int value, int n, int W, Item[] items) {
+        if (weight >= W) return 0;
+        double bound = value;
+        int totalWeight = weight;
+        int j = level;
+        while (j < n && totalWeight + items[j].weight <= W) {
+            totalWeight += items[j].weight;
+            bound += items[j].value;
+            j++;
+        }
+        if (j < n) {
+            bound += (W - totalWeight) * items[j].ratio;
+        }
+        return bound;
+    }
+    static void solve(int level, int weight, int value, int n, int W, Item[] items) {
+        double b = calculateBound(level, weight, value, n, W, items);
+        System.out.printf("Level %d: Weight=%d, Value=%d, Bound=%.2f, MaxValue=%d%n",
+                          level, weight, value, b, maxValue);
+        if (level == n) return;
+        if (b <= maxValue) {
+            System.out.println(" Pruned: Branch cannot exceed MaxValue.");
+            return;
+        }
+        if (weight + items[level].weight <= W) {
+            include[level] = 1;
+            int newValue = value + items[level].value;
+            if (newValue > maxValue) {
+                maxValue = newValue;
+                System.arraycopy(include, 0, bestSet, 0, n);
+            }
+            solve(level + 1, weight + items[level].weight, newValue, n, W, items);
+        }
+        include[level] = 0;
+        solve(level + 1, weight, value, n, W, items);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter capacity: ");
+        int W = sc.nextInt();
+        System.out.print("Number of items: ");
+        int n = sc.nextInt();
+        Item[] items = new Item[n];
+        for (int i = 0; i < n; i++) {
+            System.out.print("Item " + (i + 1) + " (weight value): ");
+            items[i] = new Item(sc.nextInt(), sc.nextInt(), i + 1);
+        }
+        Arrays.sort(items, (a, b) -> Double.compare(b.ratio, a.ratio));
+        bestSet = new int[n];
+        include = new int[n];
+        System.out.println("\n----- ------");
+        solve(0, 0, 0, n, W, items);
+        System.out.println("\nFinal Max Value: " + maxValue);
+        System.out.println("Selected Items:");
+        for (int i = 0; i < n; i++) {
+            if (bestSet[i] == 1) System.out.println("ID " + items[i].id);
+        }
+    }
+}

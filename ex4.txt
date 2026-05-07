@@ -1,0 +1,90 @@
+import java.util.*;
+public class Heapsorts{
+    public static void Heapbottom(int[] H, int n) {
+        for(int i = n/2 - 1; i >= 0; i--) {
+            int k = i;
+            int v = H[k];
+            boolean heap = false;
+            while(!heap && (2*k + 1) < n) {
+                int j = 2*k + 1;
+                if(j + 1 < n) {
+                    if(H[j] < H[j+1]) {
+                        j = j + 1;
+                    }
+                }
+                if(v >= H[j]) {
+                    heap = true;
+                }
+                else {
+                    H[k] = H[j];
+                    k = j;
+                }
+            }
+
+            H[k] = v;
+        }
+    }
+    public static int deleteMax(int[] H, int n) {
+        int max = H[0];
+        H[0] = H[n-1];
+        n = n - 1;
+        int k = 0;
+        boolean heap = false;
+        while(!heap && (2*k + 1) < n) {
+            int j = 2*k + 1;
+            if(j + 1 < n) {
+                if(H[j] < H[j+1]) {
+                    j = j + 1;
+                }
+            }
+            if(H[k] >= H[j]) {
+                heap = true;
+            }
+            else {
+                int temp = H[k];
+                H[k] = H[j];
+                H[j] = temp;
+                k = j;
+            }
+        }
+
+        return max;
+    }
+    public static void displayHeap(int[] H, int n) {
+        for(int i = 0; i < n; i++) {
+            System.out.print(H[i] + " ");
+        }
+
+        System.out.println();
+    }
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Enter number of elements: ");
+        int n = in.nextInt();
+        int[] H = new int[n];
+        System.out.println("Enter elements:");
+        for(int i = 0; i < n; i++) {
+            H[i] = in.nextInt();
+            Heapbottom(H, i+1);
+            System.out.print("Heap after inserting " + H[i] + ": ");
+            displayHeap(H, i+1);
+        }
+        System.out.println("\nInitial Max Heap:");
+        displayHeap(H,n);
+        int size = n;
+        int[] deleted = new int[n];
+        int index = 0;
+        System.out.println("\nDelete Max Steps:");
+        while(size > 0) {
+            int max = deleteMax(H,size);
+            deleted[index++] = max;
+            size--;
+            System.out.println("Deleted Max = " + max);
+            displayHeap(H,size);
+        }
+        System.out.println("\nOrder of deletion:");
+        for(int i = 0; i < n; i++) {
+            System.out.print(deleted[i] + " ");
+        }
+    }
+}
